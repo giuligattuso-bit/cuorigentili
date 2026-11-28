@@ -1174,5 +1174,34 @@
     "img": "it/download/disegni/img/una-ghirlanda-per-la-festa.jpg"
    }
   }
+ },
+ {
+  "date": "2026-11-30",
+  "kind": "regalo",
+  "release": "2026-11-30T20:27",
+  "dir": "adviento",
+  "langs": {
+   "es": {
+    "title": "Calendario de Adviento de la amabilidad",
+    "desc": "Un gesto amable cada día, del 1 al 24 de diciembre. Marcad el círculo cuando lo hagáis y llegad a Navidad con el corazón lleno.",
+    "meta": "PDF gratuito · 1 página · A4",
+    "pdf": "descargas/calendario-adviento-amabilidad.pdf",
+    "img": "descargas/img/adviento-es.jpg"
+   },
+   "en": {
+    "title": "The Kindness Advent Calendar",
+    "desc": "One kind act every day, from 1 to 24 December. Tick the circle when you’ve done it and reach Christmas with a full heart.",
+    "meta": "Free PDF · 1 page · A4",
+    "pdf": "en/downloads/kindness-advent-calendar.pdf",
+    "img": "en/downloads/img/adviento-en.jpg"
+   },
+   "it": {
+    "title": "Calendario dell’Avvento della gentilezza",
+    "desc": "Un gesto gentile ogni giorno, dall’1 al 24 dicembre. Segnate il cerchio quando l’avete fatto e arrivate a Natale con il cuore pieno.",
+    "meta": "PDF gratuito · 1 pagina · A4",
+    "pdf": "it/download/calendario-avvento-gentilezza.pdf",
+    "img": "it/download/img/adviento-it.jpg"
+   }
+  }
  }
 ]
