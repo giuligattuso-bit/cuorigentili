@@ -257,7 +257,7 @@ body{margin:0;background:#FBF7E6}
       var url='lectores-'+h+'/laminas-para-colorear-pinchitos.pdf';
       var r=await fetch(url,{method:'HEAD',cache:'no-store'});
       if(r.ok&&(r.headers.get('content-type')||'').indexOf('pdf')>-1){a.href=url;a.hidden=false;m.textContent='¡Contraseña correcta! Ya puedes descargar el PDF.';}
-      else{m.textContent='La contraseña no es correcta. Revisa la nota de la página 6 del ebook e inténtalo de nuevo.';}
+      else{m.textContent='La contraseña no es correcta. Revisa las primeras páginas del ebook e inténtalo de nuevo.';}
     }catch(err){m.textContent='No hemos podido comprobar la contraseña. Inténtalo de nuevo en unos minutos.';}
   });
 })();
