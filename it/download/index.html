@@ -164,6 +164,22 @@ body{margin:0;background:#FBF7E6}
 @media (max-width:900px){.cg .cg-btn-gift{padding:10px 13px;font-size:14px}}
 @media (max-width:420px){.cg .cg-header-in{gap:8px}.cg .cg-logo .cg-two,.cg .cg-logo .cg-one{display:none}.cg .cg-header-in .cg-btn-sm,.cg .cg-btn-gift{padding:9px 11px;font-size:13px}.cg .cg-lang a,.cg .cg-lang span{padding:7px 7px}.cg .cg-promo{font-size:14px}}
 </style>
+<style>
+.cg .cg-ebook{margin-top:44px;background:#22361F;color:#FBF7E6;border-radius:28px;padding:36px 40px;display:flex;flex-wrap:wrap;gap:28px 40px;align-items:center;scroll-margin-top:100px}
+.cg .cg-ebook>div{flex:1 1 340px;min-width:0}
+.cg .cg-ebook .cg-eyebrow{color:#E2A93B}
+.cg .cg-ebook h2{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(26px,3.4vw,34px);line-height:1.15;color:#FFFFFF;margin:8px 0 12px}
+.cg .cg-ebook p{margin:0;font-size:17px;line-height:1.55;color:#EDE6C8}
+.cg .cg-ebook form{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.cg .cg-ebook label{display:block;width:100%;font-weight:700;font-size:15px;color:#FFFFFF}
+.cg .cg-ebook input{flex:1 1 180px;min-width:0;font:inherit;font-size:17px;padding:14px 18px;border-radius:999px;border:2px solid #E2A93B;background:#FBF7E6;color:#22361F}
+.cg .cg-ebook button{font:inherit;font-weight:700;font-size:17px;padding:14px 26px;border-radius:999px;border:0;background:#E2A93B;color:#22361F;cursor:pointer}
+.cg .cg-ebook button:hover{background:#F0C25E}
+.cg .cg-ebook .cg-ebook-msg{margin-top:12px;font-size:15px;min-height:1.4em}
+.cg .cg-ebook a.cg-btn{background:#E2A93B;color:#22361F;margin-top:14px}
+.cg .cg-ebook a.cg-btn:hover{background:#F0C25E;color:#22361F}
+@media (max-width:640px){.cg .cg-ebook{padding:26px 22px}}
+</style>
 </head>
 <body>
 <div class="cg">
@@ -212,6 +228,40 @@ body{margin:0;background:#FBF7E6}
 </div>
 </article>
 </div>
+<div class="cg-ebook" id="ebook">
+<div>
+<p class="cg-eyebrow">Per chi legge l’ebook</p>
+<h2>Tutti i disegni di Pinchitos in un solo PDF</h2>
+<p>Hai letto «Il riccio che non sapeva saltare» su Kindle? Inserisci la password che trovi nelle prime pagine dell’ebook e scarica la raccolta completa dei disegni da colorare.</p>
+</div>
+<div>
+<form id="cg-ebook-form" autocomplete="off">
+<label for="cg-ebook-pw">Password</label>
+<input id="cg-ebook-pw" type="password" required autocapitalize="off" spellcheck="false">
+<button type="submit">Sblocca</button>
+</form>
+<p class="cg-ebook-msg" id="cg-ebook-msg" role="status" aria-live="polite"></p>
+<a class="cg-btn" id="cg-ebook-dl" hidden download>Scarica i disegni (PDF)</a>
+</div>
+</div>
+<script>
+(function(){
+  var f=document.getElementById('cg-ebook-form'),m=document.getElementById('cg-ebook-msg'),a=document.getElementById('cg-ebook-dl');
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var pw=document.getElementById('cg-ebook-pw').value.trim().toLowerCase();
+    m.textContent='Verifica in corso…';a.hidden=true;
+    try{
+      var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('cuorigentili-ebook:'+pw));
+      var h=Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('').slice(0,24);
+      var url='lettori-'+h+'/disegni-da-colorare-pinchitos.pdf';
+      var r=await fetch(url,{method:'HEAD',cache:'no-store'});
+      if(r.ok&&(r.headers.get('content-type')||'').indexOf('pdf')>-1){a.href=url;a.hidden=false;m.textContent='Password corretta! Ora puoi scaricare il PDF.';}
+      else{m.textContent='La password non è corretta. Controlla le prime pagine dell’ebook e riprova.';}
+    }catch(err){m.textContent='Non siamo riusciti a verificare la password. Riprova tra qualche minuto.';}
+  });
+})();
+</script>
 <p class="cg-dl-note">Materiale gratuito per uso personale e in classe. Se lo condividi, inserisci il link a questa pagina, così anche altre famiglie potranno scaricarlo.</p>
 </div>
 </section>
