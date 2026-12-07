@@ -2,3 +2,5 @@
   X-Robots-Tag: noindex, nofollow
 /it/download/lettori-*
   X-Robots-Tag: noindex, nofollow
+/social/*
+  X-Robots-Tag: noindex, nofollow
